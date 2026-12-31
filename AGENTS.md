@@ -1,8 +1,8 @@
 # Luật cho mọi AI làm việc trong repo này
 
 1. Đọc `docs/brief.md` trước. Brief thắng mọi thói quen của bạn.
-2. Mỗi AI một vùng: Copilot sửa `core/`, Antigravity sửa `web/`. `contract/` chỉ đổi bằng PR riêng.
-3. Làm trên nhánh `core/...` hoặc `ui/...`, mở PR, không push thẳng `main`.
+2. Mỗi lúc chỉ một AI làm trong repo này, lo cả `core/` lẫn `web/`. `contract/` chỉ đổi bằng PR riêng.
+3. Làm trên nhánh `lat-cat-N`, commit và push sau mỗi bước, mở PR, không push thẳng `main`.
 4. Chỉ làm "Lát cắt đầu tiên" cho tới khi nó được nghiệm thu.
 5. Có `docs/design/` thì mẫu trong đó là chuẩn giao diện. Có `contract/core.d.ts` thì đó là hợp đồng đã duyệt.
 6. `make setup`, `make check`, `make build` phải chạy được; bản web xuất ra `dist/`.
