@@ -1,0 +1,5 @@
+# Khai báo phiên bản ngôn ngữ ở đây. Máy bạn (chạy `mise install`) và CI dùng chung file này.
+[tools]
+node = "22"
+# java = "temurin-21"
+# go = "latest"
