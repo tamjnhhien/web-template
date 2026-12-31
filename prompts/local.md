@@ -3,19 +3,20 @@
 Bạn làm một mình trong repo này, chạy lệnh và sửa file trực tiếp. Claude sẽ review PR.
 
 ## Bước 0: vào đúng repo
-Repo: `tamjnhhien/{{repo}}`. Mọi thứ nằm trong `./project` tính từ thư mục đang mở terminal.
+Repo: `tamjnhhien/{{repo}}`. Mọi thứ nằm trong `./project` (hoặc `./projects` nếu đã có) tính từ thư mục đang mở terminal.
 
 1. `gh auth status --hostname github.com` phải là tài khoản `tamjnhhien`. Khác hoặc chưa đăng nhập thì DỪNG và báo tôi.
 2. Chạy:
    ```bash
-   [ "$(basename "$PWD")" = project ] || { mkdir -p ./project && cd ./project; }
+   export GH_PAGER=cat GIT_PAGER=cat PAGER=cat      # không thì gh và git mở trình xem và treo terminal
+   [ -d web-ci ] || { d=project; [ -d projects ] && d=projects; mkdir -p "$d" && cd "$d"; }
    for r in web-ci web-template; do if [ -d $r ]; then git -C $r pull --ff-only; else git clone https://github.com/tamjnhhien/$r; fi; done
    bash web-ci/tools/new_repo.sh {{id}} {{repo}}
    cd {{repo}}
    ```
    `new_repo.sh` tạo repo, đặt email ẩn danh, bật Pages và chờ CI lần đầu. Repo có sẵn trên GitHub thì nó chỉ clone về, có sẵn trên máy thì nó giữ nguyên.
 3. Thư mục có thay đổi chưa commit mà không phải của bạn thì DỪNG và hỏi tôi.
-4. Dùng `gh pr create` để mở PR, `gh pr checks --watch` để chờ CI, `gh run view --log-failed` để đọc lỗi.
+4. Dùng `gh pr create` để mở PR. Chờ CI bằng `gh run watch <id> --exit-status`, lấy id từ `gh api "repos/tamjnhhien/{{repo}}/actions/runs?branch=<nhánh>&per_page=1" --jq '.workflow_runs[0].id'`. Đọc lỗi bằng `gh run view <id> --log-failed`. Bản `gh` trên máy có thể cũ, cờ nào không có thì dùng `gh api`.
 
 ## Việc cần làm
 Đọc `AGENTS.md`, `docs/brief.md`, `contract/`, `docs/design/`. Bạn lo trọn trang này: lõi trong `core/`, giao diện trong `web/`.
