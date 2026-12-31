@@ -4,11 +4,12 @@
 2. Mỗi AI một vùng: Copilot sửa `core/`, Antigravity sửa `web/`. `contract/` chỉ đổi bằng PR riêng.
 3. Làm trên nhánh `core/...` hoặc `ui/...`, mở PR, không push thẳng `main`.
 4. Chỉ làm "Lát cắt đầu tiên" cho tới khi nó được nghiệm thu.
-5. `make setup`, `make check`, `make build` phải chạy được; bản web xuất ra `dist/`.
-6. Trang nằm dưới `/ten-repo/`, nên mọi đường dẫn phải là đường dẫn tương đối.
-7. Khóa localStorage, IndexedDB và OPFS phải bắt đầu bằng id trong `site.json`, vì các trang cùng một origin.
-8. Không để khóa API, mật khẩu hay dữ liệu người thật trong repo. Dữ liệu ngoài phải ghi nguồn và giấy phép vào `docs/sources.md`.
-9. Đang học nên code phải đọc được: hàm khó có một câu chú thích vì sao, không chú thích nó làm gì.
+5. Có `docs/design/` thì mẫu trong đó là chuẩn giao diện. Có `contract/core.d.ts` thì đó là hợp đồng đã duyệt.
+6. `make setup`, `make check`, `make build` phải chạy được; bản web xuất ra `dist/`.
+7. Trang nằm dưới `/ten-repo/`, nên mọi đường dẫn phải là đường dẫn tương đối.
+8. Khóa localStorage, IndexedDB và OPFS phải bắt đầu bằng id trong `site.json`, vì các trang cùng một origin.
+9. Không để khóa API, mật khẩu hay dữ liệu người thật trong repo. Dữ liệu ngoài phải ghi nguồn và giấy phép vào `docs/sources.md`.
+10. Đang học nên code phải đọc được: hàm khó có một câu chú thích vì sao, không chú thích nó làm gì.
 
 ## Chống trùng
 - Không dùng shadcn/ui, Tailwind mặc định, lucide, bảng điều khiển có hàng thẻ số, sidebar trái, Ctrl+K, nút +1, trừ khi brief yêu cầu.

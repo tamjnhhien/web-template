@@ -8,3 +8,5 @@ concurrency: { group: "site-${{ github.ref }}", cancel-in-progress: "${{ github.
 jobs:
   site:
     uses: tamjnhhien/web-ci/.github/workflows/site.yml@main
+    # Repo mẫu chỉ kiểm, không deploy. Repo trang thật thì deploy.
+    with: { deploy: "${{ github.event.repository.name != 'web-template' }}" }
