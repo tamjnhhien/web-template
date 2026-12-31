@@ -1,9 +1,19 @@
 # Prompt chạy từ xa (Antigravity Remote): trọn trang {{name}}
 
-Bạn làm một mình trong repo `tamjnhhien/{{repo}}` đã gắn vào project này. Claude sẽ review PR.
+Bạn làm một mình trong repo `tamjnhhien/{{repo}}`. Claude sẽ review PR.
 
 ## Bước 0: kiểm tra chỗ làm
-1. Repo đang mở phải là `tamjnhhien/{{repo}}` và có `site.json` với `"id": "{{id}}"`. Trống hoặc sai repo thì DỪNG và báo tôi; đừng tự dựng khung mới.
+1. Tìm repo `tamjnhhien/{{repo}}`:
+   - Đã có, và `site.json` ghi `"id": "{{id}}"`: clone về rồi làm tiếp.
+   - Chưa có: tự tạo bằng script dưới đây, không cần hỏi tôi. Script dựng sẵn khung, brief, thiết kế và hợp đồng; đừng tự chế khung từ `web-template`.
+     ```bash
+     export GH_PAGER=cat GIT_PAGER=cat PAGER=cat
+     gh api user --jq .login          # phải là tamjnhhien, khác thì DỪNG
+     for r in web-ci web-template; do gh repo clone tamjnhhien/$r; done
+     bash web-ci/tools/new_repo.sh {{id}} {{repo}}
+     ```
+   - Script dừng ở bước bật Pages vì thiếu quyền thì vẫn làm tiếp, và ghi vào PR: "cần bật Settings → Pages → Source: GitHub Actions".
+   - Repo có nội dung khác `id` trên thì DỪNG và báo tôi.
 2. Môi trường mới mỗi phiên. `.agents/environment.json` tự cài công cụ theo `mise.toml`. Kiểm bằng `mise ls`; chưa có thì chạy đúng lệnh `install` trong file đó. Cần thêm công cụ thì khai vào `mise.toml` để CI cũng có.
 3. Đặt tên và email commit cho riêng repo này theo tài khoản GitHub đã kết nối, dùng địa chỉ `users.noreply.github.com`. Không biết địa chỉ thì lấy từ commit đầu tiên: `git log --reverse --format='%an <%ae>' | head -1`.
 4. Thử quyền ghi sớm: tạo nhánh `lat-cat-1`, push ngay một commit nhỏ. Không push được thì DỪNG và báo tôi; đừng xin hay dán token vào chat hoặc file.
@@ -46,7 +56,7 @@ Làm trên nhánh `lat-cat-1` tạo từ `main`. Nếu đã có nhánh hoặc PR
 3. **Lõi:** viết cho test xanh. Lõi không gọi giao diện, mạng hay đồng hồ hệ thống.
 4. **Giao diện:** dựng theo mẫu, gọi lõi qua đúng một file `web/src/core-client`.
 5. **Nối thật:** không còn dữ liệu giả nào thay cho lõi. `make setup`, `make check`, `make build` chạy được từ máy sạch; phiên bản ngôn ngữ khai trong `mise.toml`.
-6. **Tự kiểm:** mở bản `dist/` ở 360px và 1360px, bấm hết thao tác, dùng thử bằng bàn phím, so với ảnh trong `docs/design/`, sửa lỗi console. Lưu ảnh vào `docs/shots/`.
+6. **Tự kiểm:** mở bản `dist/` ở 360px, 820px và 1360px, bấm hết thao tác, dùng thử bằng bàn phím, so với ảnh trong `docs/design/`, sửa lỗi console. Lưu ảnh vào `docs/shots/`.
 7. **Mở PR** vào `main`. Mô tả gồm: đã làm gì; kết quả test dán nguyên văn; ảnh hai kích thước; chỗ khác mẫu và vì sao; chỗ chưa chắc; mục "Đáng học" gồm 3 đặc điểm của {{lang}} bạn đã dùng, chỉ đúng file và dòng, và viết bằng JavaScript thì khác thế nào.
 8. **Chờ CI.** Đỏ thì đọc log và sửa. Đỏ quá 3 lần thì dừng, tóm tắt cho tôi.
 
